@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>React Todo App</title>
+
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial,sans-serif;
+    }
+
+    body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#0f172a,#1e293b,#334155);
+  perspective:1000px;
+  overflow:hidden;
+}
+
+.container{
+  width:420px;
+  padding:25px;
+  border-radius:20px;
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(15px);
+  box-shadow:
+    0 20px 40px rgba(0,0,0,.4),
+    inset 0 1px 1px rgba(255,255,255,.3);
+  transform-style:preserve-3d;
+  animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{
+    transform:rotateX(8deg) rotateY(-8deg) translateY(0);
+  }
+  50%{
+    transform:rotateX(-8deg) rotateY(8deg) translateY(-15px);
+  }
+}
+
+h1{
+  text-align:center;
+  color:white;
+  margin-bottom:20px;
+  text-shadow:0 0 15px rgba(255,255,255,.7);
+}
+
+input{
+  flex:1;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  outline:none;
+  transform:translateZ(20px);
+}
+
+button{
+  border:none;
+  border-radius:10px;
+  padding:12px 18px;
+  cursor:pointer;
+  transition:.3s;
+  transform:translateZ(25px);
+}
+
+button:hover{
+  transform:translateZ(35px) scale(1.05);
+}
+
+ul{
+  list-style:none;
+  margin-top:20px;
+}
+
+li{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:12px 0;
+  padding:12px;
+  color:white;
+  border-radius:12px;
+  background:rgba(255,255,255,.12);
+  backdrop-filter:blur(10px);
+  transform:translateZ(15px);
+  transition:.4s;
+}
+
+li:hover{
+  transform:translateZ(35px) rotateY(5deg);
+}
+
+.delete-btn{
+  background:#ff4d4d;
+  color:white;
+}
+    .todo-item{
+  animation:pop .5s ease;
+}
+
+@keyframes pop{
+  from{
+    opacity:0;
+    transform:scale(.5) rotateX(90deg);
+  }
+  to{
+    opacity:1;
+    transform:scale(1) rotateX(0);
+  }
+}
+  </style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script type="text/babel">
+
+function TodoApp() {
+  const [task, setTask] = React.useState("");
+  const [todos, setTodos] = React.useState([]);
+
+  const addTodo = () => {
+    if(task.trim() === "") return;
+
+    setTodos([...todos, task]);
+    setTask("");
+  };
+
+  const deleteTodo = (index) => {
+    setTodos(todos.filter((_, i) => i !== index));
+  };
+
+  return (
+    <div className="container">
+      <h1>Todo App</h1>
+
+      <div className="input-box">
+        <input
+          type="text"
+          placeholder="Enter Task"
+          value={task}
+          onChange={(e)=>setTask(e.target.value)}
+        />
+
+        <button onClick={addTodo}>
+          Add
+        </button>
+      </div>
+
+      <ul>
+        {todos.map((todo,index)=>(
+          <li key={index}>
+            {todo}
+
+            <button
+              className="delete-btn"
+              onClick={()=>deleteTodo(index)}
+            >
+              Delete
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+const root = ReactDOM.createRoot(
+  document.getElementById("root")
+);
+
+root.render(<TodoApp />);
+
+</script>
+
+</body>
+</html>
